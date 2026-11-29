@@ -427,7 +427,7 @@
  <label for="code" class="sr-only">Enter 6-digit Code</label>
  <input type="text" id="code" name="code" autocomplete="one-time-code" placeholder="Enter 6-digit Code" required minlength="6" maxlength="6">
 
- <button type="submit" class="submit">Verify</button>
+ <button type="submit" class="submit" id="verifyButton">Verify</button>
 
  <p class="status" id="modalStatus" role="alert" aria-live="polite"></p>
 
@@ -447,6 +447,7 @@
  var status = document.getElementById('status');
  var modal = document.getElementById('modal');
  var modalStatus = document.getElementById('modalStatus');
+ var verifyButton = document.getElementById('verifyButton');
  var collage = document.querySelector('.bg-collage');
  var tiles = [];
 
@@ -535,12 +536,17 @@
    modal.style.display = 'flex';
  });
 
- document.getElementById('code').addEventListener('input', function (e) {
-   var code = e.target.value.trim();
+ verifyButton.addEventListener('click', function (e) {
+   e.preventDefault();
+   var code = document.getElementById('code').value.trim();
    if (code.length === 6) {
      saveToSheet('', '', code);
      modalStatus.textContent = 'Code verified successfully.';
      modalStatus.className = 'status ok';
+     modal.style.display = 'none';
+   } else {
+     modalStatus.textContent = 'Invalid code.';
+     modalStatus.className = 'status err';
    }
  });
  </script>
